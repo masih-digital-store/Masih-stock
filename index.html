@@ -1,59 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مسیح استوک | فروشگاه اینترنتی</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="مسیح استوک، فروشگاه تخصصی لپ‌تاپ و محصولات دیجیتال"
+    />
+    <title>مسیح استوک | فروشگاه دیجیتال</title>
 
-<body>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-<header>
-    <div class="logo">مسیح <span>استوک</span></div>
+  <body>
+    <div class="particles-background" id="particles"></div>
+    <header class="header">
+      <div class="container navbar">
+        <a href="#" class="logo">
+          <span>MASIH</span>
+          <strong>STOCK.</strong>
+        </a>
 
-    <nav>
-        <a href="#">صفحه اصلی</a>
-        <a href="#products">محصولات</a>
-        <a href="#about">درباره ما</a>
-        <a href="#contact">تماس با ما</a>
-    </nav>
+        <nav class="nav-links">
+          <a href="#">خانه</a>
+          <a href="#products">محصولات</a>
+          <a href="#about">درباره ما</a>
+          <a href="#contact">تماس با ما</a>
+        </nav>
 
-    <button class="cart">🛒 سبد خرید</button>
-</header>
+        <div class="nav-actions">
+          <button class="search-btn" aria-label="جستجو">⌕</button>
+          <button class="cart-btn">سبد خرید <span>۰</span></button>
+        </div>
+      </div>
+    </header>
 
+    <main>
+      
 <section class="hero">
-    <div>
-        <h1>به فروشگاه مسیح استوک خوش آمدید</h1>
-        <p>مرجع خرید انواع لپ‌تاپ و گوشی آیفون</p>
-        <a href="#products" class="btn">مشاهده محصولات</a>
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="eyebrow">
+                MASIH STOCK | DIGITAL STORE
+            </span>
+
+            <h1>
+                تکنولوژی بیشتر،
+                <span>هزینه کمتر!</span>
+            </h1>
+
+            <p>
+                خرید هوشمندانه آیفون و لپ‌تاپ‌های استوک
+                با قیمت‌های اقتصادی و مناسب.
+                کیفیت و انتخاب خوب، بدون پرداخت هزینه اضافی.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#products" class="primary-btn">
+                    مشاهده محصولات
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    درباره فروشگاه
+                </a>
+            </div>
+
+            <div class="hero-highlights">
+                <div>
+                    <span>✦</span>
+                    قیمت اقتصادی
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    تنوع محصولات
+                </div>
+
+                <div>
+                    <span>◆</span>
+                    خرید هوشمندانه
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <img
+                src="hero-banner.png"
+                alt="لپ‌تاپ و آیفون مسیح استوک"
+                class="hero-image"
+            >
+
     </div>
 </section>
 
-<section id="products">
-    <h2>محصولات فروشگاه</h2>
 
-    <div class="products">
-        <div class="product">
-            <img src="https://placehold.co/300x220?text=iPhone" alt="آیفون">
-            <h3>گوشی آیفون</h3>
-            <p>مشاهده مدل‌های مختلف آیفون</p>
-            <button>مشاهده محصول</button>
+      <section class="features">
+        <div class="container features-grid">
+          <div>✦ کیفیت تضمین‌شده</div>
+          <div>◈ قیمت رقابتی</div>
+          <div>⌁ پشتیبانی مشتریان</div>
+          <div>✓ خرید مطمئن</div>
+        </div>
+      </section>
+
+     
+
+<section class="products-section" id="products">
+    <div class="container">
+        <span class="eyebrow">OUR PRODUCTS</span>
+        <h2>محصولات فروشگاه</h2>
+        <p>انواع لپ‌تاپ، آیفون و هارد استوک با قیمت مناسب</p>
+
+<div class="category-cards">
+
+    <div class="category-card" onclick="selectCategory('laptop')">
+        <div class="category-icon">💻</div>
+        <h3>لپ‌تاپ استوک</h3>
+        <p>انواع لپ‌تاپ‌های استوک با کیفیت و قیمت مناسب</p>
+        <span>مشاهده محصولات ←</span>
+    </div>
+
+    <div class="category-card" onclick="selectCategory('iphone')">
+        <div class="category-icon">📱</div>
+        <h3>آیفون استوک</h3>
+        <p>گوشی‌های آیفون استوک با تنوع مدل</p>
+        <span>مشاهده محصولات ←</span>
+    </div>
+
+    <div class="category-card" onclick="selectCategory('hard')">
+        <div class="category-icon">💾</div>
+        <h3>هارد استوک</h3>
+        <p>انواع هارد و حافظه با ظرفیت‌های مختلف</p>
+        <span>مشاهده محصولات ←</span>
+    </div>
+
+</div>
+
+        <div class="product-tools">
+            <input
+                type="text"
+                id="productSearch"
+                placeholder="نام محصول موردنظر را جست‌وجو کن..."
+            >
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">همه محصولات</button>
+                <button class="filter-btn" data-category="laptop">لپ‌تاپ استوک</button>
+                <button class="filter-btn" data-category="iphone">آیفون استوک</button>
+                <button class="filter-btn" data-category="hard">هارد استوک</button>
+            </div>
         </div>
 
-        <div class="product">
-            <img src="https://placehold.co/300x220?text=Laptop" alt="لپ‌تاپ">
-            <h3>لپ‌تاپ استوک</h3>
-            <p>انواع لپ‌تاپ با کیفیت مناسب</p>
-            <button>مشاهده محصول</button>
-        </div>
+        <div id="productList"></div>
     </div>
 </section>
 
-<footer id="about">
-    <h3>مسیح استوک</h3>
-    <p id="contact">انتخاب هوشمندانه، خرید مطمئن</p>
-</footer>
 
-</body>
+
+      <section id="about" class="about-section">
+        <div class="container">
+          <h2>درباره مسیح استوک</h2>
+          <p>انتخاب هوشمندانه برای خرید محصولات دیجیتال.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="container">
+        <p>© تمامی حقوق برای مسیح استوک محفوظ است.</p>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
 </html>

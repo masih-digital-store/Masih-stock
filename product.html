@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات محصول | مسیح استوک</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <span>MASIH</span>
+                <strong>STOCK.</strong>
+            </a>
+
+            <a href="index.html" class="btn-primary">
+                بازگشت به فروشگاه
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="product-details">
+            <div class="product-gallery">
+                <img id="mainProductImage" src="" alt="تصویر محصول">
+            </div>
+
+            <div class="product-info">
+                <span class="product-category" id="productCategory"></span>
+
+                <h1 id="productName">نام محصول</h1>
+
+                <p id="productDescription"></p>
+
+                <h2 id="productPrice"></h2>
+
+                <button class="btn-primary">
+                    افزودن به سبد خرید
+                </button>
+            </div>
+        </section>
+    </main>
+<script>
+    const product = JSON.parse(localStorage.getItem("selectedProduct"));
+
+    if (product) {
+        document.getElementById("productName").textContent = product.name;
+        document.getElementById("productCategory").textContent = product.categoryName;
+        document.getElementById("productDescription").textContent = product.description;
+        document.getElementById("mainProductImage").src = product.image || "";
+        document.getElementById("mainProductImage").alt = product.name;
+    } else {
+        document.getElementById("productName").textContent = "محصولی انتخاب نشده است";
+    }
+</script>
+
+</body>
+</html>
