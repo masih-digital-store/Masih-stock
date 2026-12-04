@@ -1,20 +1,31 @@
 
 
 const products = [
-    {
-        id: 1,
-        name: "Lenovo ThinkPad L570",
-        category: "laptop",
-        categoryName: "لپ‌تاپ استوک",
-        description: "لپ‌تاپ استوک لنوو",
-        image: "images/thinkpad-1.jpg",
-        gallery: [
-            "images/thinkpad-1.jpg",
-            "images/thinkpad-2.jpg",
-            "images/thinkpad-3.jpg",
-            "images/thinkpad-4.jpg"
-        ]
+  {
+    id: 1,
+    name: "Lenovo ThinkPad L570",
+    category: "laptop",
+    categoryName: "لپ‌تاپ استوک",
+    description: "لپ‌تاپ مناسب کارهای روزمره، اداری و دانشجویی",
+    price: 30000000,
+
+    specifications: {
+        "پردازنده": "Intel Core i5-7200U",
+        "رم": "4GB",
+        "حافظه": "500GB HDD",
+        "مدل": "ThinkPad L570",
+        "وضعیت": "استوک"
     },
+
+    image: "images/thinkpad-1.jpg",
+
+    gallery: [
+        "images/thinkpad-1.jpg",
+        "images/thinkpad-2.jpg",
+        "images/thinkpad-3.jpg",
+        "images/thinkpad-4.jpg"
+    ]
+},
     {
         id: 2,
         name: "Microsoft Surface Pro 7+",
