@@ -4,58 +4,428 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>جزئیات محصول | مسیح استوک</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header class="header">
-        <div class="container navbar">
-            <a href="index.html" class="logo">
-                <span>MASIH</span>
-                <strong>STOCK.</strong>
-            </a>
+<header class="header">
+    <div class="container navbar">
+        <a href="index.html" class="logo">
+            <span>MASIH</span>
+            <strong>STOCK.</strong>
+        </a>
 
-            <a href="index.html" class="btn-primary">
-                بازگشت به فروشگاه
-            </a>
+        <a href="index.html" class="btn-primary">
+            بازگشت به فروشگاه
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="product-details">
+
+        <div class="product-gallery">
+
+            <img id="mainProductImage" src="" alt="تصویر محصول">
+
+            <div class="product-thumbnails" id="productThumbnails"></div>
+
+            <p class="gallery-hint">
+                برای مشاهده تصویر بزرگ‌تر کلیک کنید 🔍
+            </p>
+
         </div>
-    </header>
 
-    <main class="container">
-        <section class="product-details">
-            <div class="product-gallery">
-                <img id="mainProductImage" src="" alt="تصویر محصول">
+        <div class="product-info">
+
+            <span class="product-category" id="productCategory"></span>
+
+            <h1 id="productName">نام محصول</h1>
+
+            <p id="productDescription"></p>
+
+            <h2 id="productPrice"></h2>
+
+            <div id="productSpecifications"></div>
+
+            <button class="btn-primary" id="addToCartBtn">
+                <span>🛒</span>
+                افزودن به سبد خرید
+            </button>
+
+            <div class="cart-controls" id="cartControls" style="display: none;">
+                <button id="decreaseQty">−</button>
+                <span id="cartQuantity">1</span>
+                <button id="increaseQty">+</button>
+                <button id="removeFromCart">حذف از سبد 🗑️</button>
             </div>
 
-            <div class="product-info">
-                <span class="product-category" id="productCategory"></span>
+            <div id="cartMessage" class="cart-message"></div>
 
-                <h1 id="productName">نام محصول</h1>
+        </div>
 
-                <p id="productDescription"></p>
+    </section>
 
-                <h2 id="productPrice"></h2>
+    <!-- نمایش تمام صفحه تصاویر -->
+    <div class="image-lightbox" id="imageLightbox">
 
-                <button class="btn-primary">
-                    افزودن به سبد خرید
-                </button>
-            </div>
-        </section>
-    </main>
+        <button class="lightbox-close" id="closeLightbox">×</button>
+
+        <button class="lightbox-arrow prev" id="prevImage">❮</button>
+
+        <img id="lightboxImage" src="" alt="تصویر بزرگ محصول">
+
+        <button class="lightbox-arrow next" id="nextImage">❯</button>
+
+    </div>
+
+</main>
+
 <script>
-    const product = JSON.parse(localStorage.getItem("selectedProduct"));
 
-    if (product) {
-        document.getElementById("productName").textContent = product.name;
-        document.getElementById("productCategory").textContent = product.categoryName;
-        document.getElementById("productDescription").textContent = product.description;
-        document.getElementById("mainProductImage").src = product.image || "";
-        document.getElementById("mainProductImage").alt = product.name;
-    } else {
-        document.getElementById("productName").textContent = "محصولی انتخاب نشده است";
+// دریافت محصول انتخاب شده
+const product = JSON.parse(localStorage.getItem("selectedProduct"));
+
+// متغیرهای گالری تصاویر
+let galleryImages = [];
+let currentImageIndex = 0;
+
+// عناصر صفحه
+const mainImage = document.getElementById("mainProductImage");
+const thumbnailsBox = document.getElementById("productThumbnails");
+
+const lightbox = document.getElementById("imageLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+const closeLightbox = document.getElementById("closeLightbox");
+const prevImage = document.getElementById("prevImage");
+const nextImage = document.getElementById("nextImage");
+
+
+// نمایش اطلاعات محصول
+if (product) {
+
+    document.getElementById("productName").textContent = product.name;
+
+    document.getElementById("productCategory").textContent = product.categoryName;
+
+    document.getElementById("productDescription").textContent = product.description;
+
+    mainImage.src = product.image || "";
+    mainImage.alt = product.name;
+
+    // نمایش قیمت
+    document.getElementById("productPrice").textContent =
+        product.price
+            ? product.price.toLocaleString("fa-IR") + " تومان"
+            : "استعلام قیمت";
+
+    // نمایش مشخصات فنی
+    const specsBox = document.getElementById("productSpecifications");
+
+    if (product.specifications) {
+
+        specsBox.innerHTML = Object.entries(product.specifications)
+            .map(([key, value]) => `
+                <div class="spec-row">
+                    <span>${key}</span>
+                    <strong>${value}</strong>
+                </div>
+            `).join("");
+
     }
+
+    // دریافت تصاویر گالری
+    galleryImages = product.gallery && product.gallery.length
+        ? product.gallery
+        : (product.image ? [product.image] : []);
+
+    // ساخت تصاویر کوچک
+    thumbnailsBox.innerHTML = galleryImages.map((image, index) => `
+        <img
+            src="${image}"
+            class="product-thumbnail ${index === 0 ? "active" : ""}"
+            alt="${product.name}"
+            onclick="changeMainImage(${index})"
+        >
+    `).join("");
+
+} else {
+
+    document.getElementById("productName").textContent =
+        "محصولی انتخاب نشده است";
+
+}
+
+
+// تغییر تصویر اصلی با کلیک روی تصاویر کوچک
+function changeMainImage(index) {
+
+    currentImageIndex = index;
+
+    mainImage.src = galleryImages[currentImageIndex];
+
+    document.querySelectorAll(".product-thumbnail").forEach((img, i) => {
+        img.classList.toggle("active", i === index);
+    });
+
+}
+
+
+// نمایش عکس در حالت تمام صفحه
+function showLightboxImage() {
+
+    if (galleryImages.length === 0) return;
+
+    lightboxImage.src = galleryImages[currentImageIndex];
+
+}
+
+
+// باز کردن تصویر تمام صفحه
+function openLightbox() {
+
+    if (galleryImages.length === 0) return;
+
+    lightbox.classList.add("active");
+
+    showLightboxImage();
+
+}
+
+mainImage.addEventListener("click", openLightbox);
+
+
+// بستن تصویر
+closeLightbox.addEventListener("click", () => {
+
+    lightbox.classList.remove("active");
+
+});
+
+
+// تصویر قبلی
+prevImage.addEventListener("click", () => {
+
+    if (galleryImages.length <= 1) return;
+
+    currentImageIndex =
+        (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+
+    showLightboxImage();
+
+});
+
+
+// تصویر بعدی
+nextImage.addEventListener("click", () => {
+
+    if (galleryImages.length <= 1) return;
+
+    currentImageIndex =
+        (currentImageIndex + 1) % galleryImages.length;
+
+    showLightboxImage();
+
+});
+
+
+// بستن با کلیک روی فضای تیره
+lightbox.addEventListener("click", (event) => {
+
+    if (event.target === lightbox) {
+
+        lightbox.classList.remove("active");
+
+    }
+
+});
+
+
+// کنترل با صفحه کلید
+document.addEventListener("keydown", (event) => {
+
+    if (!lightbox.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+
+        lightbox.classList.remove("active");
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        nextImage.click();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        prevImage.click();
+
+    }
+
+});
+
+
+// -------------------------
+// سیستم سبد خرید
+// -------------------------
+
+const addToCartBtn = document.getElementById("addToCartBtn");
+const cartControls = document.getElementById("cartControls");
+const cartQuantity = document.getElementById("cartQuantity");
+const cartMessage = document.getElementById("cartMessage");
+
+const increaseQty = document.getElementById("increaseQty");
+const decreaseQty = document.getElementById("decreaseQty");
+const removeFromCart = document.getElementById("removeFromCart");
+
+
+function getCart() {
+
+    return JSON.parse(localStorage.getItem("cart") || "[]");
+
+}
+
+
+function updateCartView() {
+
+    if (!product) return;
+
+    const cart = getCart();
+
+    const item = cart.find(item => item.id === product.id);
+
+    if (item) {
+
+        cartControls.style.display = "flex";
+
+        addToCartBtn.style.display = "none";
+
+        cartQuantity.textContent = item.quantity;
+
+    } else {
+
+        cartControls.style.display = "none";
+
+        addToCartBtn.style.display = "inline-flex";
+
+    }
+
+}
+
+
+function showCartMessage(message) {
+
+    cartMessage.textContent = "✓ " + message;
+
+    cartMessage.style.display = "block";
+
+}
+
+
+// افزودن محصول به سبد خرید
+addToCartBtn.addEventListener("click", () => {
+
+    if (!product) return;
+
+    const cart = getCart();
+
+    const item = cart.find(item => item.id === product.id);
+
+    if (item) {
+
+        item.quantity++;
+
+    } else {
+
+        cart.push({ ...product, quantity: 1 });
+
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartView();
+
+    showCartMessage("محصول با موفقیت به سبد خرید اضافه شد!");
+
+});
+
+
+// افزایش تعداد
+increaseQty.addEventListener("click", () => {
+
+    const cart = getCart();
+
+    const item = cart.find(item => item.id === product.id);
+
+    if (item) {
+
+        item.quantity++;
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        updateCartView();
+
+        showCartMessage("تعداد محصول افزایش یافت");
+
+    }
+
+});
+
+
+// کاهش تعداد
+decreaseQty.addEventListener("click", () => {
+
+    const cart = getCart();
+
+    const item = cart.find(item => item.id === product.id);
+
+    if (item) {
+
+        item.quantity--;
+
+        if (item.quantity <= 0) {
+
+            removeFromCartAction();
+
+            return;
+
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        updateCartView();
+
+        showCartMessage("تعداد محصول کاهش یافت");
+
+    }
+
+});
+
+
+// حذف محصول از سبد خرید
+function removeFromCartAction() {
+
+    const cart = getCart().filter(item => item.id !== product.id);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartView();
+
+    showCartMessage("محصول از سبد خرید حذف شد");
+
+}
+
+removeFromCart.addEventListener("click", removeFromCartAction);
+
+
+// بروزرسانی وضعیت سبد خرید
+updateCartView();
+
 </script>
 
 </body>
